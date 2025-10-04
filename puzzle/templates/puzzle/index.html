@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Interactive Treasure Hunt</title>
+</head>
+<body>
+  <h1>Interactive Treasure Hunt</h1>
+  <form method="post">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <button type="submit">Submit</button>
+  </form>
+
+  {% if result %}
+    <h2>Number Puzzle</h2>
+    <p>{{ result.number }} is {{ result.parity }}.</p>
+    <p>Result: {{ result.number_result }}</p>
+
+    <h2>Text Puzzle</h2>
+    <p>Binary: {{ result.binary }}</p>
+    <p>Vowels: {{ result.vowels }}</p>
+
+    <h2>Treasure Hunt</h2>
+    {% for s in result.steps %}
+      <p>{{ s }}</p>
+    {% endfor %}
+    <p>{% if result.win %} You win!{% else %} Try again!{% endif %}</p>
+  {% endif %}
+</body>
+</html>
